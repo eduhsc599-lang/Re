@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>রোহানের জন্য একটি নোট</title>
+<meta property="og:title" content="রোহানের জন্য একটি নোট">
+<meta property="og:description" content="তোর জন্য একটা নোট আছে">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;700;800&family=Hind+Siliguri:wght@400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cork: #c69a6a;
+    --cork-dark: #b8875a;
+    --note: #fff7e0;
+    --note-shadow: #e8d9a8;
+    --coral: #ff6b4a;
+    --denim: #3a5a78;
+    --yellow: #ffc857;
+    --ink: #2e2a26;
+  }
+
+  *{ box-sizing:border-box; }
+
+  body{
+    margin:0;
+    min-height:100vh;
+    background-color: var(--cork);
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(0,0,0,0.06) 0, rgba(0,0,0,0.06) 2px, transparent 2px),
+      radial-gradient(circle at 65% 55%, rgba(0,0,0,0.05) 0, rgba(0,0,0,0.05) 2px, transparent 2px),
+      radial-gradient(circle at 40% 80%, rgba(0,0,0,0.05) 0, rgba(0,0,0,0.05) 2px, transparent 2px),
+      radial-gradient(circle at 85% 15%, rgba(0,0,0,0.05) 0, rgba(0,0,0,0.05) 2px, transparent 2px),
+      linear-gradient(160deg, var(--cork) 0%, var(--cork-dark) 100%);
+    background-size: 38px 38px, 52px 52px, 44px 44px, 60px 60px, cover;
+    font-family:'Hind Siliguri', sans-serif;
+    color: var(--ink);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding: 32px 20px;
+  }
+
+  .board{
+    width:100%;
+    max-width: 380px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:18px;
+  }
+
+  .note-stack{
+    position:relative;
+    width:100%;
+    aspect-ratio: 1 / 1.06;
+    cursor:pointer;
+  }
+
+  .pin{
+    position:absolute;
+    top:-14px;
+    left:50%;
+    transform:translateX(-50%);
+    width:26px; height:26px;
+    border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, #ff9a86, var(--coral) 60%, #c9432a 100%);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.35);
+    z-index: 10;
+  }
+
+  .note-base{
+    position:absolute;
+    inset:0;
+    background: var(--note);
+    border-radius: 4px;
+    box-shadow: 0 10px 22px rgba(0,0,0,0.28);
+    transform: rotate(-1.5deg);
+    padding: 30px 26px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap: 14px;
+  }
+
+  .note-base::after{
+    content:"";
+    position:absolute;
+    top:34px; left:-10px;
+    width:60px; height:22px;
+    background: rgba(255,200,87,0.55);
+    transform: rotate(-8deg);
+  }
+
+  .flap{
+    position:absolute;
+    inset:0;
+    background: var(--yellow);
+    border-radius: 4px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+    transform: rotate(2deg);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding: 20px;
+    z-index: 5;
+    transition: transform 0.6s cubic-bezier(.34,1.56,.64,1), opacity 0.5s ease;
+    transform-origin: top center;
+  }
+
+  .flap-tape{
+    position:absolute;
+    top:-8px; left:50%;
+    transform:translateX(-50%) rotate(-3deg);
+    width: 70px; height: 26px;
+    background: rgba(255,255,255,0.55);
+    border: 1px solid rgba(255,255,255,0.7);
+  }
+
+  .flap-title{
+    font-family:'Baloo Da 2', sans-serif;
+    font-weight:800;
+    font-size: 26px;
+    color: var(--denim);
+    line-height:1.3;
+  }
+
+  .flap-sub{
+    font-family:'Hind Siliguri', sans-serif;
+    font-size: 14px;
+    color: #6b4f22;
+    margin-top: 8px;
+  }
+
+  .note-stack.open .flap{
+    transform: rotate(2deg) translateY(-130%) rotate(-14deg);
+    opacity: 0;
+    pointer-events:none;
+  }
+
+  .note-greeting{
+    font-family:'Baloo Da 2', sans-serif;
+    font-weight:700;
+    font-size: 24px;
+    color: var(--coral);
+  }
+
+  .note-line{
+    font-family:'Caveat', cursive;
+    font-weight:700;
+    font-size: 26px;
+    line-height:1.35;
+    color: var(--ink);
+  }
+
+  .note-line.bn{
+    font-family:'Hind Siliguri', sans-serif;
+    font-weight:500;
+    font-size: 19px;
+    line-height:1.6;
+  }
+
+  .doodle-underline{
+    display:inline-block;
+    position:relative;
+  }
+  .doodle-underline::after{
+    content:"";
+    position:absolute;
+    left:-2px; right:-2px; bottom:-4px;
+    height:6px;
+    background: var(--yellow);
+    z-index:-1;
+    transform: rotate(-1deg);
+  }
+
+  .note-sign{
+    align-self:flex-end;
+    font-family:'Baloo Da 2', sans-serif;
+    font-weight:700;
+    font-size: 20px;
+    color: var(--denim);
+    margin-top: 6px;
+  }
+
+  .heart{
+    color: var(--coral);
+  }
+
+  .hint{
+    font-family:'Hind Siliguri', sans-serif;
+    color: #fff3dd;
+    font-size: 14px;
+    opacity:.85;
+    transition: opacity .3s ease;
+  }
+
+  .note-stack.open ~ .hint{
+    opacity:0;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .flap{ transition:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="board">
+  <div class="note-stack" id="noteStack" role="button" tabindex="0" aria-label="নোট খুলুন">
+    <div class="pin"></div>
+
+    <div class="note-base">
+      <p class="note-greeting">Bro,</p>
+      <p class="note-line">Whatever,,,,,</p>
+      <p class="note-line bn"><span class="doodle-underline">কলিজা জ্বালাইসি!</span> 😒😂</p>
+      <p class="note-line">But…</p>
+      <p class="note-line">of course bro, you're the best! 🫶<span class="heart">❤️</span></p>
+      <p class="note-sign">ইতি, চাশমিশ</p>
+    </div>
+
+    <div class="flap">
+      <div class="flap-tape"></div>
+      <div>
+        <div class="flap-title">তোর জন্য<br>একটা নোট আছে</div>
+        <div class="flap-sub">উপরে টোকা দে</div>
+      </div>
+    </div>
+  </div>
+  <p class="hint">নোটের উপর ক্লিক কর</p>
+</div>
+
+<script>
+  const stack = document.getElementById('noteStack');
+  function openNote(){
+    stack.classList.add('open');
+  }
+  stack.addEventListener('click', openNote);
+  stack.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter' || e.key === ' '){
+      e.preventDefault();
+      openNote();
+    }
+  });
+</script>
+
+</body>
+</html>
